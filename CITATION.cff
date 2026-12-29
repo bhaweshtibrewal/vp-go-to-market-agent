@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "VP Go-to-Market Agent"
+abstract: "VP Go-to-Market Agent: AI go-to-market agent. It writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/vp-go-to-market-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI go-to-market agent"
+  - "go-to-market plan"
+  - "launch plan"
+  - "GTM metrics"
+  - "launch listings"
+  - "GTM review"
+  - "Claude Code skill for go-to-market"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

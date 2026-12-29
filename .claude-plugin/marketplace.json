@@ -1,0 +1,14 @@
+{
+  "name": "vp-go-to-market-agent",
+  "description": "An AI VP of go-to-market. Writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision list. Use it when you plan how buyers will find and try your product, sequence a launch or review GTM work before it ships.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "vp-go-to-market-agent",
+      "source": "./",
+      "description": "An AI VP of go-to-market. Writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision list. Use it when you plan how buyers will find and try your product, sequence a launch or review GTM work before it ships."
+    }
+  ]
+}
