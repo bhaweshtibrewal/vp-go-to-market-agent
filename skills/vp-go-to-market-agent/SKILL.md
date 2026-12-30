@@ -1,13 +1,13 @@
 ---
 name: vp-go-to-market-agent
 description: >-
-  An AI VP of go-to-market. Writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision list. Use it when you plan how buyers will find and try your product, sequence a launch or review GTM work before it ships.
+  Use when you plan how buyers will find and try your product, sequence a launch month, pick the directories and marketplaces to list in or ask whether to be product-led or sales-led. Also for turning a growth goal into tasks, defining the funnel metrics, splitting a quarter's budget across channels, checking a channel list before it reaches the founder or writing the weekly GTM review and the monthly report. Brings one clear decision list with a recommendation. Not for researching competitors (use market-research-analyst-agent) or for running one channel's daily work (use demand-generation-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/vp-go-to-market-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # VP Go-to-Market Agent
@@ -207,8 +207,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `vp-go-to-market-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/vp-go-to-market-agent and opens a pull request that adds the
-  text to `skills/vp-go-to-market-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/vp-go-to-market-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

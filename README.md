@@ -1,25 +1,72 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="VP Go-to-Market Agent: Route-to-market plan, launch sequence and GTM reviews. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="VP Go-to-Market Agent: Route-to-market plan, launch sequence and GTM reviews. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # VP Go-to-Market Agent: AI go-to-market agent
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/vp-go-to-market-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/vp-go-to-market-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/vp-go-to-market-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/vp-go-to-market-agent/SKILL.md)
+<h3>Know which channel to try first, what it may cost and when to stop paying for it.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/vp-go-to-market-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: search ads that cost 250 per activated team, then the decision brought to the owner." width="100%"></picture></p>
 
 </div>
 
 **VP Go-to-Market Agent** is a free, open-source AI agent skill. It writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Channels in an order, with owners</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Channels in an order, with owners: quoted from the worked example" width="470">
+
+Each channel in the plan has a reason, an owner and whether it needs your go.
+
+<br clear="all">
+
+<h3>A test has a stop rule</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A test has a stop rule: quoted from the worked example" width="470">
+
+Each experiment states its hypothesis, its smallest sample and the date it stops.
+
+<br clear="all">
+
+<h3>A missed goal is flagged</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A missed goal is flagged: quoted from the worked example" width="470">
+
+The monthly report says when the target was set before the numbers were known.
+
+<br clear="all">
+
+**What it won't do:** researching competitors (use the [Market Research Analyst Agent](https://github.com/bhaweshtibrewal/market-research-analyst-agent)) or running one channel's daily work (use the [Demand Generation Manager Agent](https://github.com/bhaweshtibrewal/demand-generation-manager-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The VP Go-to-Market agent decides how buyers find and try your product, then keeps the plan honest.
+
+1. **Motion choice.** Product-led, sales-led or community-led, from the price point, the buyer and time to value.
+2. **Route-to-market plan.** An ICP paragraph, then channels in order with an owner, evidence, a first step and a budget line for each.
+3. **Launch sequencing.** Listings and directories in order, one approved public act at a time, each proven live.
+4. **Task briefs.** Small tasks with one owner and a clear done condition for strategy, partnerships and research.
+5. **Reviews.** Checks every output for sources, fresh channel rules and true claims.
+6. **Metrics and experiments.** Funnel and GTM KPI definitions, and experiment cards with a hypothesis, minimum sample and stop date. Targets wait for real data.
+7. **Reports and decisions.** A weekly review, a monthly report and a short decision list for the owner.
+8. **Distribution beside every build.** Each build item gets a distribution item. Channels inside tools users
+   already open (marketplaces and registries) are weighed before owned audience.
+
+It writes Markdown files in your project. It never posts or submits anything without the owner's go.
+
+</details>
 
 ## Quick install
 
@@ -45,21 +92,39 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The VP Go-to-Market agent decides how buyers find and try your product, then keeps the plan honest.
+## First run
 
-1. **Motion choice.** Product-led, sales-led or community-led, from the price point, the buyer and time to value.
-2. **Route-to-market plan.** An ICP paragraph, then channels in order with an owner, evidence, a first step and a budget line for each.
-3. **Launch sequencing.** Listings and directories in order, one approved public act at a time, each proven live.
-4. **Task briefs.** Small tasks with one owner and a clear done condition for strategy, partnerships and research.
-5. **Reviews.** Checks every output for sources, fresh channel rules and true claims.
-6. **Metrics and experiments.** Funnel and GTM KPI definitions, and experiment cards with a hypothesis, minimum sample and stop date. Targets wait for real data.
-7. **Reports and decisions.** A weekly review, a monthly report and a short decision list for the owner.
-8. **Distribution beside every build.** Each build item gets a distribution item. Channels inside tools users
-   already open (marketplaces and registries) are weighed before owned audience.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/vp-go-to-market-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It reads what a stranger can try today and where the product is already listed, then asks for the goal and the budget. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-It writes Markdown files in your project. It never posts or submits anything without the owner's go.
+## How it works
+
+1. The skill is one folder: `skills/vp-go-to-market-agent/SKILL.md` plus 4 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers, customers or results. A missing figure is written `[DATA_NEEDED]`.
+- Check what is live before planning. Plans built on stale notes fail.
+- Define each metric before anyone sets a goal for it. Goals wait for four weeks of actual numbers. The owner sets them.
+- Any public act (a listing, a post, a form, a profile) needs the owner's explicit go for that exact act.
+- Never write the brand's positioning. Ask a product marketing manager for the words.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -84,31 +149,10 @@ Write this week's GTM review. Sign-ups and listing status are in data/gtm.csv.
 Our product costs 40 a month and teams sign up on their own. Product-led or sales-led? Show the signals.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/vp-go-to-market-agent/SKILL.md` plus 4 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers, customers or results. A missing figure is written `[DATA_NEEDED]`.
-- Check what is live before planning. Plans built on stale notes fail.
-- Define each metric before anyone sets a goal for it. Goals wait for four weeks of actual numbers. The owner sets them.
-- Any public act (a listing, a post, a form, a profile) needs the owner's explicit go for that exact act.
-- Never write the brand's positioning. Ask a product marketing manager for the words.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/vp-go-to-market-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads what a stranger can try today and where the product is already listed, then asks for the goal and the budget. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -116,7 +160,7 @@ VP Go-to-Market Agent is one folder in the open Agent Skills format (`skills/vp-
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install vp-go-to-market-agent@xtarvrse-skills` or copy `skills/vp-go-to-market-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install vp-go-to-market-agent@bhaweshtibrewal` or copy `skills/vp-go-to-market-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/vp-go-to-market-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -137,15 +181,20 @@ git clone https://github.com/bhaweshtibrewal/vp-go-to-market-agent
 mkdir -p ~/.agents/skills && cp -R vp-go-to-market-agent/skills/vp-go-to-market-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is VP Go-to-Market Agent?
 
-VP Go-to-Market Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews.
+VP Go-to-Market Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews.
 
 ### Is VP Go-to-Market Agent a Claude skill?
 
-Yes. VP Go-to-Market Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. VP Go-to-Market Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does VP Go-to-Market Agent work with ChatGPT and Gemini?
 
@@ -167,13 +216,18 @@ Run `npx skills add bhaweshtibrewal/vp-go-to-market-agent`. The other routes are
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install vp-go-to-market-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install vp-go-to-market-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -205,6 +259,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -216,7 +275,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -233,6 +292,8 @@ pip install skills-ref && agentskills validate skills/vp-go-to-market-agent   # 
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -252,4 +313,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 VP Go-to-Market Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
