@@ -2,6 +2,14 @@
 
 All notable changes to VP Go-to-Market are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New `references/places.csv`: 43 stores, registries, launch sites, directories and review sites with cost, what they ask, wait, source and the day it was read.
+- New `scripts/pick_places.py`: gives the first eight places for your product and the tools your buyer uses. It names the doors that are closed today and the number that opens them.
+- New `references/where-to-list.md`: the order, the rules that surprise people, one text for every form and a log.
+- The default is one founder with no team and no budget. Task briefs and reviews moved to the references.
+- The worked example starts with one founder's month. The small team's quarter follows. Tests run in CI.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

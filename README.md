@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/vp-go-to-market-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/vp-go-to-market-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **VP Go-to-Market Agent** is a free, open-source AI agent skill. It writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Where to list first, and which doors are still closed</h3>
+
+43 places, each with its own rule, cost and the day the rule was read. Part of a captured run of `pick_places.py`:
+
+```text
+$ python3 pick_places.py --product web-app --tools "slack gmail zapier" --users 4 --months 2
+7 places to list in now, in this order
+
+1. Google Workspace Marketplace (inside a tool): your buyer already has gmail open.
+   Needs: a store listing and set up sign-in. Review takes several days.
+   Cost: not stated on the page. Wait: about 7 days.
+   https://developers.google.com/workspace/marketplace/about-app-review (read 2026-12-31)
+...
+Closed today. Opens when:
+- Slack Marketplace: you have 10 users outside your own (now 4)
+```
+
+The number that opens a door is often the best goal for the month.
 
 <h3>Channels in an order, with owners</h3>
 
@@ -52,6 +71,8 @@ The monthly report says when the target was set before the numbers were known.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
+- **Where to list.** `scripts/pick_places.py` picks the first eight of 43 places by product, by the tools your buyer uses and by what you can meet today.
+- **One text for every form,** and the rules that surprise people, in `references/where-to-list.md`.
 The VP Go-to-Market agent decides how buyers find and try your product, then keeps the plan honest.
 
 1. **Motion choice.** Product-led, sales-led or community-led, from the price point, the buyer and time to value.
@@ -97,10 +118,9 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/vp-go-to-market-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads what a stranger can try today and where the product is already listed, then asks for the goal and the budget. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+The skill works first and sets up later. It asks three things (what it is, which tools the buyer uses, how many use it now) and
+answers with places. It can save your answers in `.crew/vp-go-to-market-agent.md`, next to `.crew/profile.md` (shared by every crew member), after
+you agree. Say "reconfigure" later to change them. No secrets are stored, only environment variable names.
 
 ## How it works
 
@@ -270,6 +290,8 @@ Installer commands change between versions. If one fails, check it against your 
 skills/vp-go-to-market-agent/SKILL.md          the workflow (Agent Skills format)
 skills/vp-go-to-market-agent/references/       playbooks, templates and checklists
 AGENTS.md                         the same workflow for other agents
+tests/                            plain-assert tests (python3 tests/run_all.py)
+skills/vp-go-to-market-agent/scripts/pick_places.py   the first eight places and the closed doors
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -287,6 +309,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/vp-go-to-market-agent   # the skills-ref package installs agentskills
 ```
 

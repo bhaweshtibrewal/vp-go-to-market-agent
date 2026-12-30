@@ -69,6 +69,9 @@ jobs:
       - name: Validate skill format
         run: for d in skills/*/; do agentskills validate "$d"; done
 
+      - name: Tests (standard library, no network)
+        run: python3 -I tests/run_all.py
+
       - name: Secret scan
         run: |
           tarball="$RUNNER_TEMP/gitleaks.tar.gz"
