@@ -122,27 +122,27 @@
 <line x1="1054.3" y1="200.0" x2="920.2" y2="150.5" stroke="#5EDB8F" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="920.2" y1="150.5" x2="1054.3" y2="200.0" stroke="#5EDB8F" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="920.2" y1="150.5" x2="1125.7" y2="154.1" stroke="#5EDB8F" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="1125.7" cy="154.1" r="20" fill="url(#halo)"/>
+<circle cx="1125.7" cy="154.1" r="20" fill="#5EDB8F" fill-opacity=".14"/>
 <circle cx="1125.7" cy="154.1" r="4.2" fill="#5EDB8F"/>
-<circle cx="1125.7" cy="154.1" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".45"/>
-<circle cx="874.1" cy="426.7" r="20" fill="url(#halo)"/>
+<circle cx="1125.7" cy="154.1" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".5"/>
+<circle cx="874.1" cy="426.7" r="20" fill="#5EDB8F" fill-opacity=".14"/>
 <circle cx="874.1" cy="426.7" r="4.2" fill="#5EDB8F"/>
-<circle cx="874.1" cy="426.7" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".45"/>
-<circle cx="746.2" cy="503.4" r="20" fill="url(#halo)"/>
+<circle cx="874.1" cy="426.7" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".5"/>
+<circle cx="746.2" cy="503.4" r="20" fill="#5EDB8F" fill-opacity=".14"/>
 <circle cx="746.2" cy="503.4" r="4.2" fill="#5EDB8F"/>
-<circle cx="746.2" cy="503.4" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".45"/>
-<circle cx="848.5" cy="423.3" r="20" fill="url(#halo)"/>
+<circle cx="746.2" cy="503.4" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".5"/>
+<circle cx="848.5" cy="423.3" r="20" fill="#5EDB8F" fill-opacity=".14"/>
 <circle cx="848.5" cy="423.3" r="4.2" fill="#5EDB8F"/>
-<circle cx="848.5" cy="423.3" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".45"/>
-<circle cx="912.7" cy="364.8" r="20" fill="url(#halo)"/>
+<circle cx="848.5" cy="423.3" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".5"/>
+<circle cx="912.7" cy="364.8" r="20" fill="#5EDB8F" fill-opacity=".14"/>
 <circle cx="912.7" cy="364.8" r="4.2" fill="#5EDB8F"/>
-<circle cx="912.7" cy="364.8" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".45"/>
-<circle cx="1054.3" cy="200.0" r="20" fill="url(#halo)"/>
+<circle cx="912.7" cy="364.8" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".5"/>
+<circle cx="1054.3" cy="200.0" r="20" fill="#5EDB8F" fill-opacity=".14"/>
 <circle cx="1054.3" cy="200.0" r="4.2" fill="#5EDB8F"/>
-<circle cx="1054.3" cy="200.0" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".45"/>
-<circle cx="920.2" cy="150.5" r="20" fill="url(#halo)"/>
+<circle cx="1054.3" cy="200.0" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".5"/>
+<circle cx="920.2" cy="150.5" r="20" fill="#5EDB8F" fill-opacity=".14"/>
 <circle cx="920.2" cy="150.5" r="4.2" fill="#5EDB8F"/>
-<circle cx="920.2" cy="150.5" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".45"/>
+<circle cx="920.2" cy="150.5" r="9" fill="none" stroke="#5EDB8F" stroke-opacity=".5"/>
 <circle cx="457.7" cy="496.3" r="0.5" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="799.8" cy="543.5" r="0.8" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="914.2" cy="372.7" r="0.7" fill="#7C776E" fill-opacity=".5"/>
@@ -205,9 +205,9 @@
 <circle cx="792.6" cy="517.2" r="0.5" fill="#7C776E" fill-opacity=".5"/>
 <rect width="1280" height="640" fill="url(#fade)"/>
 </g>
-<rect x="72" y="68" width="269" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="72" y="68" width="395" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="89" cy="83" r="4.5" fill="#5EDB8F"/>
-<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  SALES</text>
+<text x="103" y="88" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  SALES</text>
 <text x="69" y="280" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="61" font-weight="700" letter-spacing="-1.8" fill="#F6F3EC">VP Go-to-Market Agent</text>
 <text x="72" y="333" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">Route-to-market plan, launch sequence and GTM</text>
 <text x="72" y="371" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#B9B4AA">reviews</text>

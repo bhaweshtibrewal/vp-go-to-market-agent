@@ -2,12 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="VP Go-to-Market Agent: Route-to-market plan, launch sequence and GTM reviews. A free, open-source AI agent skill from Xtarvrse Skills." width="100%">
+  <img src="assets/banner-light.png" alt="VP Go-to-Market Agent: Route-to-market plan, launch sequence and GTM reviews. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # VP Go-to-Market Agent: AI go-to-market agent
-
-**Route-to-market plan, launch sequence and GTM reviews**
 
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/vp-go-to-market-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/vp-go-to-market-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/vp-go-to-market-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/vp-go-to-market-agent/SKILL.md)
 
