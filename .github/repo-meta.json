@@ -1,6 +1,6 @@
 {
   "description": "VP Go-to-Market Agent: AI go-to-market agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/vp-go-to-market-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/vp-go-to-market-agent/",
   "topics": [
     "go-to-market",
     "gtm",
