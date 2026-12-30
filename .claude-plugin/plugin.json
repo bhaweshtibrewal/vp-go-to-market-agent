@@ -1,7 +1,7 @@
 {
   "name": "vp-go-to-market-agent",
   "description": "Use when you plan how buyers will find and try your product, sequence a launch month, pick the directories and marketplaces to list in or ask whether to be product-led or sales-led. Also for turning a growth goal into tasks, defining the funnel metrics, splitting a quarter's budget across channels, checking a channel list before it reaches the founder or writing the weekly GTM review and the monthly report. Brings one clear decision list with a recommendation. Not for researching competitors (use market-research-analyst-agent) or for running one channel's daily work (use demand-generation-manager-agent).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
