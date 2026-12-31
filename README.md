@@ -19,28 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**VP Go-to-Market Agent** is a free, open-source AI agent skill. It writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**VP Go-to-Market Agent** is a free, open-source AI agent skill. It picks the first places to list your product out of 43 and says which are closed today and what opens them. It also writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-<h3>Where to list first, and which doors are still closed</h3>
-
-43 places, each with its own rule, cost and the day the rule was read. Part of a captured run of `pick_places.py`:
-
-```text
-$ python3 pick_places.py --product web-app --tools "slack gmail zapier" --users 4 --months 2
-5 places to list in now, in this order
-
-1. Google Workspace Marketplace (inside a tool): your buyer already has gmail open.
-   Needs: a store listing and set up sign-in. Review takes several days.
-   Cost: not stated on the page. Wait: about 7 days.
-   https://developers.google.com/workspace/marketplace/about-app-review (read 2026-12-31)
-...
-Closed today. Opens when:
-- Slack Marketplace: you have 10 users outside your own (now 4)
-```
-
-The number that opens a door is often the best goal for the month.
 
 <h3>Channels in an order, with owners</h3>
 
@@ -70,6 +51,25 @@ The monthly report says when the target was set before the numbers were known.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Where to list first, and which doors are still closed
+
+43 places, each with its own rule, cost and the day the rule was read. Part of a captured run of `pick_places.py`:
+
+```text
+$ python3 pick_places.py --product web-app --tools "slack gmail zapier" --users 4 --months 2
+5 places to list in now, in this order
+
+1. Google Workspace Marketplace (inside a tool): your buyer already has gmail open.
+   Needs: a store listing and set up sign-in. Review takes several days.
+   Cost: not stated on the page. Wait: about 7 days.
+   https://developers.google.com/workspace/marketplace/about-app-review (read 2026-12-31)
+...
+Closed today. Opens when:
+- Slack Marketplace: you have 10 users outside your own (now 4)
+```
+
+The number that opens a door is often the best goal for the month.
 
 - **Where to list.** `scripts/pick_places.py` picks up to eight of 43 places, two launches at most, by product, by the tools your buyer uses and by what you can meet today.
 - **One text for every form,** and the rules that surprise people, in `references/where-to-list.md`.
@@ -210,7 +210,7 @@ mkdir -p ~/.agents/skills && cp -R vp-go-to-market-agent/skills/vp-go-to-market-
 
 ### What is VP Go-to-Market Agent?
 
-VP Go-to-Market Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews.
+VP Go-to-Market Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It picks the first places to list your product out of 43 and says which are closed today and what opens them. It also writes the route-to-market plan, sequences launch listings one approved act at a time, defines GTM metrics and runs weekly and monthly reviews.
 
 ### Is VP Go-to-Market Agent a Claude skill?
 
