@@ -2,6 +2,12 @@
 
 All notable changes to VP Go-to-Market are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "VP Go-to-Market: put your product where buyers already look". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: `pick_places.py` filled a short list with up to five launch sites, against its own limit of two. The other launches now wait under "After these", even when the list stays short.
