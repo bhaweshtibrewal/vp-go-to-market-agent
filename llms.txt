@@ -1,6 +1,6 @@
 # VP Go-to-Market Agent
 
-> VP Go-to-Market Agent: AI go-to-market agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes the route-to-market plan, orders launch channels and listings, defines the funnel and GTM metrics, runs the weekly GTM review and the monthly report and brings the owner one clear decision. Free under Apache-2.0.
+> VP Go-to-Market Agent: AI go-to-market agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know where to list your product first and which doors are still closed. Brings one clear decision list with a recommendation. Free under Apache-2.0.
 
 VP Go-to-Market Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/vp-go-to-market-agent. Apache-2.0. See NOTICE.
