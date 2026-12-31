@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="VP Go-to-Market Agent: Route-to-market plan, launch sequence and GTM reviews. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="VP Go-to-Market Agent: Know where to list your product first and which doors are still closed. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # VP Go-to-Market Agent: AI go-to-market agent
 
-<h3>Know which channel to try first, what it may cost and when to stop paying for it.</h3>
+<h3>Know where to list your product first and which doors are still closed.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: search ads that cost 250 per activated team, then the decision brought to the owner." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of pick_places.py for an invented web app: the first three places to list it, what each asks, the cost, the wait and the source." width="100%"></picture></p>
 
 </div>
 
@@ -23,27 +23,27 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Channels in an order, with owners</h3>
+<h3>The number that opens a door</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Channels in an order, with owners: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="The number that opens a door: a captured run" width="470">
 
-Each channel in the plan has a reason, an owner and whether it needs your go.
+It names the stores that would refuse you today and what they want to see first.
+
+<br clear="all">
+
+<h3>Rules that surprise people</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Rules that surprise people: quoted from the worked example" width="470">
+
+Each place has its own rule, with the page it was read on and the day.
 
 <br clear="all">
 
 <h3>A test has a stop rule</h3>
 
-<img align="right" src="assets/row-2.svg" alt="A test has a stop rule: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="A test has a stop rule: quoted from the worked example" width="470">
 
 Each experiment states its hypothesis, its smallest sample and the date it stops.
-
-<br clear="all">
-
-<h3>A missed goal is flagged</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A missed goal is flagged: quoted from the worked example" width="470">
-
-The monthly report says when the target was set before the numbers were known.
 
 <br clear="all">
 
@@ -86,6 +86,21 @@ The VP Go-to-Market agent decides how buyers find and try your product, then kee
    already open (marketplaces and registries) are weighed before owned audience.
 
 It writes Markdown files in your project. It never posts or submits anything without the owner's go.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/vp-go-to-market-agent
+cd vp-go-to-market-agent/skills/vp-go-to-market-agent
+python3 scripts/pick_places.py --product web-app --tools "slack gmail zapier" --users 4 --months 2 | head -14
+python3 scripts/pick_places.py --product web-app --tools "slack gmail zapier" --users 4 --months 2 | grep -A 1 "Closed today"
+```
 
 </details>
 
