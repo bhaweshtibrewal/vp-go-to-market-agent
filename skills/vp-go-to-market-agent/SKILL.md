@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/vp-go-to-market-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 
@@ -39,7 +39,7 @@ python3 scripts/pick_places.py --product web-app --tools "slack gmail" --users 4
 
 Give the user:
 
-1. The first eight places in order, each with the one thing that would get it refused.
+1. The first places in order, eight at most, each with the one thing that would get it refused.
 2. The doors that are closed today and the number that opens them. That number is often the best goal for the month.
 3. What to start today because it has a queue: a free line of 50 days, a test of 14 days, an account that needs access.
 
@@ -134,7 +134,7 @@ paths or secrets.
 - `references/where-to-list.md`: the order, the doors that surprise people, the text for every form, the log.
 - `references/worked-example.md`: one founder's month, and a small team's quarter.
 - `references/route-to-market-plan.md`, `references/gtm-reviews.md`, `references/task-brief-and-decisions.md`.
-- `scripts/pick_places.py`: the first eight places and the closed doors. Needs only Python.
+- `scripts/pick_places.py`: the first places (eight at most) and the closed doors. Needs only Python.
 
 Scripts ship with the plugin install or a clone of this repo.
 

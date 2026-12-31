@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/vp-go-to-market-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/vp-go-to-market-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -29,7 +29,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ```text
 $ python3 pick_places.py --product web-app --tools "slack gmail zapier" --users 4 --months 2
-7 places to list in now, in this order
+5 places to list in now, in this order
 
 1. Google Workspace Marketplace (inside a tool): your buyer already has gmail open.
    Needs: a store listing and set up sign-in. Review takes several days.
@@ -71,7 +71,7 @@ The monthly report says when the target was set before the numbers were known.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-- **Where to list.** `scripts/pick_places.py` picks the first eight of 43 places by product, by the tools your buyer uses and by what you can meet today.
+- **Where to list.** `scripts/pick_places.py` picks up to eight of 43 places, two launches at most, by product, by the tools your buyer uses and by what you can meet today.
 - **One text for every form,** and the rules that surprise people, in `references/where-to-list.md`.
 The VP Go-to-Market agent decides how buyers find and try your product, then keeps the plan honest.
 
@@ -291,7 +291,7 @@ skills/vp-go-to-market-agent/SKILL.md          the workflow (Agent Skills format
 skills/vp-go-to-market-agent/references/       playbooks, templates and checklists
 AGENTS.md                         the same workflow for other agents
 tests/                            plain-assert tests (python3 tests/run_all.py)
-skills/vp-go-to-market-agent/scripts/pick_places.py   the first eight places and the closed doors
+skills/vp-go-to-market-agent/scripts/pick_places.py   the first places (eight at most) and the closed doors
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace

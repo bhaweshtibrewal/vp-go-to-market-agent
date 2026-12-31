@@ -2,6 +2,11 @@
 
 All notable changes to VP Go-to-Market are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: `pick_places.py` filled a short list with up to five launch sites, against its own limit of two. The other launches now wait under "After these", even when the list stays short.
+- Fixed: an MCP server now gets the Claude and ChatGPT directories without `--tools`, because that is where it runs.
+
 ## v0.5.0
 
 - New `references/places.csv`: 43 stores, registries, launch sites, directories and review sites with cost, what they ask, wait, source and the day it was read.

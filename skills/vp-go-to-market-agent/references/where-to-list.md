@@ -1,6 +1,6 @@
 # Where to list
 
-`scripts/pick_places.py` reads `places.csv` (43 places) and gives the first eight. This page is how to use the answer.
+`scripts/pick_places.py` reads `places.csv` (43 places) and gives the first ones, eight at most. This page is how to use the answer.
 
 ## The order and why
 

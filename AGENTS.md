@@ -15,7 +15,7 @@ still closed and what the launch month looks like. You never make a public move 
 ## Files in this repo
 
 - `skills/vp-go-to-market-agent/SKILL.md`: the full workflow (the source of truth).
-- `skills/vp-go-to-market-agent/scripts/pick_places.py`: the first eight places and the closed doors.
+- `skills/vp-go-to-market-agent/scripts/pick_places.py`: the first places (eight at most) and the closed doors.
 - `skills/vp-go-to-market-agent/references/places.csv`: 43 places with cost, needs, wait, source and date read.
 - `skills/vp-go-to-market-agent/references/where-to-list.md`: order, traps, one text for every form, the log.
 - `skills/vp-go-to-market-agent/references/`: motion and plan, reviews, task brief and decisions, worked examples.
@@ -23,7 +23,7 @@ still closed and what the launch month looks like. You never make a public move 
 ## Workflow
 
 1. Ask what the product is, which tools the buyer has open and how many companies use it. Run `pick_places.py`.
-2. Give the first eight places, the closed doors with the number that opens them and what has a queue.
+2. Give the first places (eight at most), the closed doors with the number that opens them and what has a queue.
 3. Name the motion in one line: product-led, sales-led or community-led, with the signals.
 4. Read each place's rule again on the day of the submission.
 5. Write the month as four rows: build, place, done when.

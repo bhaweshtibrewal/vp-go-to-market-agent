@@ -14,7 +14,8 @@ as the main road.
 $ python3 scripts/pick_places.py --product web-app --tools "slack gmail zapier" --users 4 --months 2
 ```
 
-It gives seven places: Google Workspace Marketplace, Zapier, Show HN, Fazier, SaaSHub, Uneed and Product Hunt. And it says
+It gives five places: Google Workspace Marketplace, Zapier, Show HN, Fazier and SaaSHub. Uneed and Product Hunt wait, because
+two launches are enough at a time. And it says
 that the obvious one is shut: "Slack Marketplace: you have 10 users outside your own (now 4)".
 
 **Minute 3. The month.**

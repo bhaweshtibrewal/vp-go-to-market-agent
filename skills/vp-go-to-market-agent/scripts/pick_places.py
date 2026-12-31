@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pick the first eight places to list a product and say which doors are still closed. Standard library only, no network.
+"""Pick the first places (eight at most, two launches at most) to list a product and say which doors are still closed. Standard library only, no network.
 
 usage: pick_places.py --product web-app [--tools "slack chrome"] [--stage live] [--users 4] [--months 2] [--cash 0]
                       [--top 8] [--places places.csv]
@@ -23,7 +23,8 @@ PLACES = pathlib.Path(__file__).resolve().parent.parent / "references" / "places
 GROUPS = ["inside a tool", "registry", "launch", "directory", "reviews"]
 WHY = {"inside a tool": "your buyer already has {t} open", "registry": "people who use this kind of product search here",
        "launch": "one day of visitors, once", "directory": "slow, steady visits from comparisons", "reviews": "proof for people who already know your name"}
-MAX_LAUNCH = 2  # rule of thumb: a launch takes a day of answering, so directories come before a third one
+MAX_LAUNCH = 2  # rule of thumb: a launch takes a day of answering. A third one waits, even when the list stays short
+RUNS_IN = {"mcp": ["claude", "chatgpt"]}  # an MCP server only works inside these, so their stores count without --tools
 COLS = ["place", "group", "inside", "fits", "cash_first", "cost", "needs", "waitlist", "min_users", "min_months", "days_to_live", "source", "read_on"]
 
 
@@ -55,7 +56,7 @@ def load(path):
     return rows
 
 
-def pick(rows, product, tools, stage="live", users=0, months=0, cash=0, top=8):
+def pick(rows, product, tools, stage="live", users=0, months=0, cash=0, top=8, own=()):
     fits, closed = [], []
     for r in rows:
         inside = [t for t in tools if t in r["inside"].split()]
@@ -71,7 +72,8 @@ def pick(rows, product, tools, stage="live", users=0, months=0, cash=0, top=8):
             shut.append(f"the first release is {r['min_months']:.0f} months old (now {months:.0f})")
         if (r["cash_first"] or 0) > cash:
             shut.append("you can pay: " + r["cost"])
-        (closed if shut else fits).append({**r, "why": WHY[r["group"]].format(t=" and ".join(inside)), "shut": shut})
+        why = WHY[r["group"]].format(t=" and ".join(inside)) if not set(inside) & set(own) else f"your product runs inside {inside[0]}"
+        (closed if shut else fits).append({**r, "why": why, "shut": shut})
     order = lambda r: (GROUPS.index(r["group"]), r["days_to_live"] is None, r["days_to_live"] or 0)
     fits.sort(key=order)
     chosen, later, launches = [], [], 0
@@ -81,8 +83,6 @@ def pick(rows, product, tools, stage="live", users=0, months=0, cash=0, top=8):
             continue
         launches += r["group"] == "launch"
         chosen.append(r)
-    while later and len(chosen) < top:  # still room: the next launch sites can wait in their queue
-        chosen.append(later.pop(0))
     return chosen, later, sorted(closed, key=order)
 
 
@@ -99,12 +99,13 @@ def main(argv=None):
     rows = load(a.places)
     split = lambda s: [w for w in re.split(r"[\s,;]+", s.lower().strip()) if w]
     product, tools = split(a.product), split(a.tools)
+    own = [t for p in product for t in RUNS_IN.get(p, []) if t not in tools]
     kinds = {w for r in rows for w in r["fits"].split()}
     known = {w for r in rows for w in r["inside"].split()}
     if not product or set(product) - kinds:
         print("pick_places: unknown product: " + (", ".join(sorted(set(product) - kinds)) or "none given") + ". Known: " + ", ".join(sorted(kinds)), file=sys.stderr)
         return 2
-    chosen, later, closed = pick(rows, product, tools, a.stage, a.users, a.months, a.cash, a.top)
+    chosen, later, closed = pick(rows, product, tools + own, a.stage, a.users, a.months, a.cash, a.top, own)
     print(f"{len(chosen)} places to list in now, in this order\n" if chosen else "No place is open for you today.\n")
     for i, r in enumerate(chosen, 1):
         when = "live at once" if r["days_to_live"] == 0 else f"about {r['days_to_live']:.0f} days" if r["days_to_live"] else "not stated"
@@ -115,6 +116,8 @@ def main(argv=None):
             print(f"- {r['place']}: " + " and ".join(r["shut"]))
     if later:
         print("\nAfter these: " + ", ".join(r["place"] for r in later))
+        if any(r["group"] == "launch" for r in later):
+            print(f"The launch sites wait: {MAX_LAUNCH} at a time, because each takes a day of answering.")
     lost = sorted(set(tools) - known)
     if lost:
         print("\nNo store in this list for: " + ", ".join(lost) + ". Search \"<tool> marketplace\" and add a row to your copy of places.csv.")

@@ -79,3 +79,18 @@ def test_never_more_than_asked():
     for top in ("1", "3", "8"):
         said = run("--product|web-app dev-tool open-source|--tools|slack github zapier gmail stripe|--users|200|--months|9|--cash|100|--top|" + top)[1]
         assert f"{top} places to list in now" in said
+
+
+def test_never_more_than_two_launches():
+    for line in ("--product|mcp web-app", "--product|web-app|--cash|50", "--product|dev-tool", "--product|mcp|--top|20"):
+        rc, said = run(line)
+        now, _, after = said.partition("After these")
+        assert rc == 0 and now.count("(launch)") == 2, line
+        assert "Uneed" in after or "DevHunt" in after or "Fazier" in after, line
+    assert "launch sites wait" in run("--product|mcp web-app")[1]
+
+
+def test_an_mcp_product_gets_the_stores_where_it_runs():
+    said = run("--product|mcp")[1]
+    assert "Claude connectors directory (inside a tool)" in said and "ChatGPT plugin directory (inside a tool)" in said
+    assert "Claude connectors" not in run("--product|web-app")[1]
