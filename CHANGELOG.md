@@ -2,6 +2,13 @@
 
 All notable changes to VP Go-to-Market are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- Fixed: `--cash` counts for all listings together now. Before, each price was compared with the whole amount: with `--cash 99` both the Apple App Store ($99) and Google Play ($25) were open.
+- Fixed: a row you add to your copy of `places.csv` is found in any case. Before, a tool written as "Trello" was never matched and the script said there was no store for it.
+- Fixed: a closed door said "is 5 months old (now 5)" for 4.6 months. It shows 4.6 now.
+- Fixed: `--top 0` said that no place is open. It asks for 1 or more now.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

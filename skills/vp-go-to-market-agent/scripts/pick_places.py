@@ -34,6 +34,10 @@ def number(text):
     return float(str(text).strip().lstrip("$").replace(",", ""))
 
 
+def split(text):
+    return [w for w in re.split(r"[\s,;]+", text.lower()) if w]
+
+
 def load(path):
     try:
         with open(path, newline="", encoding="utf-8-sig") as fh:
@@ -48,6 +52,8 @@ def load(path):
     for n, r in enumerate(rows, 2):
         if r["group"] not in GROUPS:
             raise SystemExit(f"pick_places: row {n}: group must be one of " + ", ".join(GROUPS))
+        for c in ("inside", "fits", "waitlist"):
+            r[c] = " ".join(split(r[c]))
         for c in ("cash_first", "min_users", "min_months", "days_to_live"):
             try:
                 r[c] = number(r[c]) if r[c] else None
@@ -67,20 +73,24 @@ def pick(rows, product, tools, stage="live", users=0, months=0, cash=0, top=8, o
         if stage == "waitlist" and r["waitlist"] != "yes":
             shut.append("strangers can use the product")
         if r["min_users"] and users < r["min_users"]:
-            shut.append(f"you have {r['min_users']:.0f} users outside your own (now {users:.0f})")
+            shut.append(f"you have {r['min_users']:.0f} users outside your own (now {users:g})")
         if r["min_months"] and months < r["min_months"]:
-            shut.append(f"the first release is {r['min_months']:.0f} months old (now {months:.0f})")
+            shut.append(f"the first release is {r['min_months']:.0f} months old (now {months:g})")
         if (r["cash_first"] or 0) > cash:
             shut.append("you can pay: " + r["cost"])
         why = WHY[r["group"]].format(t=" and ".join(inside)) if not set(inside) & set(own) else f"your product runs inside {inside[0]}"
         (closed if shut else fits).append({**r, "why": why, "shut": shut})
     order = lambda r: (GROUPS.index(r["group"]), r["days_to_live"] is None, r["days_to_live"] or 0)
     fits.sort(key=order)
-    chosen, later, launches = [], [], 0
+    chosen, later, launches, spent = [], [], 0, 0
     for r in fits:
         if len(chosen) == top or (r["group"] == "launch" and launches == MAX_LAUNCH):
             later.append(r)
             continue
+        if r["cash_first"] and spent + r["cash_first"] > cash:  # --cash is for all listings together
+            closed.append({**r, "shut": [f"you can pay: {r['cost']}, on top of the ${spent:g} for the places above"]})
+            continue
+        spent += r["cash_first"] or 0
         launches += r["group"] == "launch"
         chosen.append(r)
     return chosen, later, sorted(closed, key=order)
@@ -96,8 +106,9 @@ def main(argv=None):
     ap.add_argument("--top", type=int, default=8)
     ap.add_argument("--places", default=str(PLACES))
     a = ap.parse_args(argv)
+    if a.top < 1:
+        ap.error("--top wants 1 or more")
     rows = load(a.places)
-    split = lambda s: [w for w in re.split(r"[\s,;]+", s.lower().strip()) if w]
     product, tools = split(a.product), split(a.tools)
     own = [t for p in product for t in RUNS_IN.get(p, []) if t not in tools]
     kinds = {w for r in rows for w in r["fits"].split()}

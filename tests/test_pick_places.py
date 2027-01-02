@@ -94,3 +94,28 @@ def test_an_mcp_product_gets_the_stores_where_it_runs():
     said = run("--product|mcp")[1]
     assert "Claude connectors directory (inside a tool)" in said and "ChatGPT plugin directory (inside a tool)" in said
     assert "Claude connectors" not in run("--product|web-app")[1]
+
+
+def test_cash_is_for_all_listings_together():
+    rc, said = run("--product|mobile|--tools|iphone android|--cash|99")
+    now, _, closed = said.partition("Closed today")
+    assert "Apple App Store" in now and "Google Play" not in now, said
+    assert "Google Play: you can pay: $25 once, on top of the $99 for the places above" in closed, said
+    assert "Google Play" in run("--product|mobile|--tools|iphone android|--cash|124")[1].partition("Closed today")[0]
+
+
+def test_your_own_row_counts_in_any_case():
+    own = ROW.replace(",slack,web-app,", ",\"Slack, Trello\",Web-App,").replace(",no,", ",Yes,")
+    for tool in ("trello", "Slack"):
+        rc, said = run(f"--product|web-app|--tools|{tool}|--stage|waitlist", HEAD + own)
+        assert rc == 0 and "1. Store A" in said and "No store in this list" not in said, said
+
+
+def test_a_part_of_a_month_is_not_rounded_up():
+    assert "is 5 months old (now 4.6)" in run("--product|self-hosted|--months|4.6")[1]
+
+
+def test_top_takes_one_or_more():
+    for top in ("0", "-1"):
+        rc, said = run("--product|cli|--top|" + top)
+        assert rc == 2 and "--top" in said and "No place is open" not in said, said
